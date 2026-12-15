@@ -1,0 +1,331 @@
+{
+  "datasets": [
+    {
+      "name": "22450aa7",
+      "displayName": "monthly_revenue_performance",
+      "config": {
+        "version": "1.1",
+        "source": "pysparkdbt.gold_layer.monthly_revenue_performance",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "085f0a30",
+      "displayName": "Booking_Analytics(2025)",
+      "layout": [
+        {
+          "widget": {
+            "name": "revenue-trends-june-sept",
+            "queries": [
+              {
+                "name": "combo_primary_1",
+                "query": {
+                  "datasetName": "22450aa7",
+                  "fields": [
+                    {
+                      "name": "monthly(revenue_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `revenue_month`)"
+                    },
+                    {
+                      "name": "sum(monthly_revenue)",
+                      "expression": "SUM(`monthly_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;\">REVENUE TRENDS (june2025-sept2025)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "combo",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(revenue_month)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "layers": [
+                    {
+                      "visual": "bar",
+                      "encodings": {
+                        "value": {
+                          "fields": [
+                            {
+                              "fieldName": "sum(monthly_revenue)"
+                            }
+                          ]
+                        },
+                        "label": {
+                          "show": true
+                        }
+                      },
+                      "queryName": "combo_primary_1"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "e2cf7b65",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "22450aa7",
+                  "fields": [
+                    {
+                      "name": "revenue_month",
+                      "expression": "`revenue_month`"
+                    },
+                    {
+                      "name": "active_drivers",
+                      "expression": "`active_drivers`"
+                    },
+                    {
+                      "name": "total_trips",
+                      "expression": "`total_trips`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`total_trips`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-weight: 700;\">Monthly Active Drivers &amp; Trips</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "headerStyle": {
+                "fontSize": 13,
+                "foreground": {
+                  "themeColorType": "visualizationColors",
+                  "position": 1
+                },
+                "backgroundColor": {
+                  "themeColorType": "widgetBackgroundColor"
+                },
+                "fontWeight": 700,
+                "fontStyle": "normal"
+              },
+              "bandedRows": {
+                "enabled": true
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "revenue_month",
+                    "format": {
+                      "type": "date",
+                      "date": "locale-short-month"
+                    },
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "displayName": "Month"
+                  },
+                  {
+                    "fieldName": "active_drivers",
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "displayName": "Active Drivers"
+                  },
+                  {
+                    "fieldName": "total_trips",
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "displayName": "Total Trips"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 2
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "5550e4d6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "22450aa7",
+                  "fields": [
+                    {
+                      "name": "sum(total_trips)",
+                      "expression": "SUM(`total_trips`)"
+                    },
+                    {
+                      "name": "sum(active_drivers)",
+                      "expression": "SUM(`active_drivers`)"
+                    },
+                    {
+                      "name": "sum(monthly_revenue)",
+                      "expression": "SUM(`monthly_revenue`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "SUM(`total_trips`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "headerStyle": {
+                "fontSize": 12,
+                "fontWeight": 600,
+                "fontStyle": "normal",
+                "textDecoration": "underline",
+                "backgroundColor": {
+                  "themeColorType": "visualizationColors",
+                  "position": 5
+                },
+                "fontFamily": "Arial"
+              },
+              "bandedRows": {
+                "enabled": false,
+                "foreground": {
+                  "themeColorType": "fontColor"
+                },
+                "backgroundColor": {
+                  "themeColorType": "widgetBackgroundColor"
+                }
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "sum(total_trips)",
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "headerStyle": {
+                      "backgroundColor": {
+                        "themeColorType": "visualizationColors",
+                        "position": 5
+                      }
+                    },
+                    "displayName": "Total Trips (june - sept)",
+                    "style": {
+                      "type": "basic",
+                      "backgroundColor": {
+                        "themeColorType": "widgetBackgroundColor"
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "sum(active_drivers)",
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "displayName": "Active Drivers (june-sept)"
+                  },
+                  {
+                    "fieldName": "sum(monthly_revenue)",
+                    "contentAlignment": "center",
+                    "headerAlignment": "center",
+                    "displayName": "Total Revenue (june-sept)"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "74cc7c18",
+      "displayName": "Global Filters",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
